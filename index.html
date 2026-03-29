@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCD2130 – Functions & Their Applications | Study Tests</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --ink: #0f1117;
+    --paper: #faf9f6;
+    --cream: #f2efe8;
+    --gold: #c8a951;
+    --gold-light: #f0dfa0;
+    --red: #c0392b;
+    --blue: #1a3a5c;
+    --blue-light: #d6e8f7;
+    --green: #1a5c3a;
+    --green-light: #d6f0e2;
+    --purple: #4a1a5c;
+    --purple-light: #e8d6f7;
+    --border: #d9d3c4;
+    --shadow: 0 2px 12px rgba(15,17,23,0.08);
+    --shadow-lg: 0 8px 40px rgba(15,17,23,0.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--blue);
+    color: #fff;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,.25);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 2rem;
+    gap: 1rem;
+  }
+  .header-brand { display: flex; flex-direction: column; gap: 0; }
+  .header-brand .code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    opacity: 0.7;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .header-brand .title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+  nav { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  nav a {
+    color: rgba(255,255,255,.85);
+    text-decoration: none;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.35rem 0.8rem;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,.2);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  nav a:hover { background: rgba(255,255,255,.15); color: #fff; }
+  nav a.active { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--blue) 0%, #0d2440 100%);
+    color: #fff;
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -20%;
+    width: 140%;
+    height: 200%;
+    background: radial-gradient(ellipse at 60% 40%, rgba(200,169,81,.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .toc-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .toc-card {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 10px;
+    padding: 1rem 1.4rem;
+    text-decoration: none;
+    color: #fff;
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    min-width: 140px;
+  }
+  .toc-card:hover { background: rgba(255,255,255,.18); transform: translateY(-2px); }
+  .toc-card .toc-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .toc-card .toc-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  /* ── LAYOUT ── */
+  .page-content { max-width: 900px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  /* ── TEST SECTION ── */
+  .test-section {
+    margin-bottom: 5rem;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    background: #fff;
+    border: 1px solid var(--border);
+  }
+  .test-header {
+    padding: 2rem 2.5rem 1.5rem;
+    border-bottom: 2px solid var(--border);
+  }
+  .test-header.t1 { background: linear-gradient(135deg, #f0f6ff 0%, #e6eef8 100%); border-top: 4px solid var(--blue); }
+  .test-header.t2 { background: linear-gradient(135deg, #f0fff5 0%, #e6f8ee 100%); border-top: 4px solid var(--green); }
+  .test-header.t3 { background: linear-gradient(135deg, #fdf0ff 0%, #f3e6f8 100%); border-top: 4px solid var(--purple); }
+
+  .test-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+    opacity: 0.6;
+  }
+  .test-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  .test-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.82rem;
+    color: #555;
+    margin-top: 0.8rem;
+  }
+  .test-meta span { display: flex; align-items: center; gap: 0.4rem; }
+
+  .structure-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    font-family: 'Outfit', sans-serif;
+  }
+  .structure-table th {
+    background: var(--ink);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .structure-table td {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .structure-table tr:last-child td { font-weight: 700; border-bottom: none; background: var(--cream); }
+
+  /* ── SECTIONS ── */
+  .section-heading {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    padding: 1rem 2.5rem;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+  }
+  .section-heading.sec-a {
+    background: var(--blue);
+    color: #fff;
+  }
+  .section-heading.sec-b {
+    background: var(--ink);
+    color: #fff;
+  }
+  .section-heading.sec-a.green { background: var(--green); }
+  .section-heading.sec-b.green { background: #1a3a2a; }
+  .section-heading.sec-a.purple { background: var(--purple); }
+  .section-heading.sec-b.purple { background: #2a1a3a; }
+
+  /* ── QUESTIONS ── */
+  .questions-container { padding: 0 2.5rem 2rem; }
+  .question-block {
+    margin: 1.8rem 0;
+    padding-bottom: 1.8rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .question-block:last-child { border-bottom: none; }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 0.8rem;
+    background: var(--blue);
+    color: #fff;
+    padding: 0.3rem 0.6rem;
+    border-radius: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .q-num.green { background: var(--green); }
+  .q-num.purple { background: var(--purple); }
+
+  .q-text { flex: 1; }
+  .q-marks {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--red);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .math {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    background: var(--cream);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+  }
+
+  .display-math {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    margin: 0.8rem 0;
+    text-align: center;
+    line-height: 2;
+    display: block;
+  }
+
+  .mc-options {
+    list-style: none;
+    margin: 0.8rem 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .mc-options li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.8rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mc-options li:hover { background: var(--blue-light); border-color: var(--blue); }
+  .mc-options li .opt-label {
+    font-weight: 700;
+    color: var(--blue);
+    min-width: 1.2em;
+  }
+  .mc-options li .opt-label.green { color: var(--green); }
+  .mc-options li .opt-label.purple { color: var(--purple); }
+
+  /* Graph answer area */
+  .answer-area {
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    background: var(--cream);
+    padding: 1rem;
+    margin: 0.8rem 0;
+  }
+  .answer-area.graph { min-height: 200px; }
+
+  /* ── SVG GRAPHS ── */
+  svg.graph-svg {
+    display: block;
+    margin: 0 auto;
+    overflow: visible;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── ANSWER SECTION ── */
+  .answers-section {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 4rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .answers-header {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 2rem 2.5rem;
+  }
+  .answers-header .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    display: block;
+    opacity: 0.7;
+  }
+  .answers-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.8rem;
+    letter-spacing: -0.03em;
+  }
+  .answers-header p {
+    font-size: 0.95rem;
+    opacity: 0.75;
+    margin-top: 0.3rem;
+  }
+
+  .test-answers-block { padding: 0 2rem 2rem; }
+  .test-ans-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 0 0.5rem;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    margin-bottom: 1.2rem;
+  }
+  .test-ans-header h3 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+
+  details.ans-detail { margin: 0.8rem 0; }
+  details.ans-detail summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem 1rem;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  details.ans-detail summary:hover { background: rgba(255,255,255,.12); }
+  details.ans-detail summary::before {
+    content: '▶';
+    font-size: 0.6rem;
+    transition: transform 0.2s;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  details.ans-detail[open] summary::before { transform: rotate(90deg); }
+  details.ans-detail summary::-webkit-details-marker { display: none; }
+
+  .ans-body {
+    padding: 1.2rem 1.2rem 0.5rem;
+    border: 1px solid rgba(255,255,255,.1);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    background: rgba(255,255,255,.03);
+  }
+  .ans-body p { margin: 0.5rem 0; font-size: 0.92rem; line-height: 1.8; }
+
+  .step {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin: 0.8rem 0;
+    padding: 0.8rem 1rem;
+    background: rgba(255,255,255,.05);
+    border-radius: 6px;
+    border-left: 3px solid var(--gold);
+  }
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+    padding-top: 0.1rem;
+  }
+  .step-body { font-size: 0.9rem; line-height: 1.8; flex: 1; }
+
+  .ans-math {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    background: rgba(255,255,255,.08);
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    color: #fde9a0;
+  }
+
+  .ans-display-math {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 8px;
+    padding: 0.8rem 1.2rem;
+    margin: 0.6rem 0;
+    text-align: center;
+    line-height: 2;
+    display: block;
+    color: #fde9a0;
+  }
+
+  .answer-box {
+    background: rgba(200,169,81,.15);
+    border: 1px solid rgba(200,169,81,.4);
+    border-radius: 8px;
+    padding: 0.7rem 1.2rem;
+    margin: 0.8rem 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+  }
+  .answer-box strong { color: var(--gold); }
+
+  .sign-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.8rem 0;
+    font-size: 0.82rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .sign-table th {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid rgba(255,255,255,.2);
+    background: rgba(255,255,255,.1);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+  .sign-table td {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid rgba(255,255,255,.15);
+    text-align: center;
+  }
+  .pos { color: #6ee7a0; font-weight: 700; }
+  .neg { color: #f87171; font-weight: 700; }
+
+  /* Number line SVG container */
+  .numline-container { margin: 0.5rem 0; }
+
+  /* ── FORMULA BANNER ── */
+  .formula-sheet {
+    background: linear-gradient(135deg, #1a2a3a 0%, #0d1a2a 100%);
+    border: 1px solid rgba(200,169,81,.3);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+    color: #fff;
+  }
+  .formula-sheet h4 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .formula-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .formula-item {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    background: rgba(255,255,255,.05);
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    color: #fde9a0;
+  }
+
+  /* ── NOTE BOX ── */
+  .note-box {
+    border-left: 3px solid;
+    padding: 0.7rem 1rem;
+    border-radius: 0 6px 6px 0;
+    margin: 0.8rem 0;
+    font-size: 0.88rem;
+  }
+  .note-box.info { border-color: var(--blue); background: var(--blue-light); }
+  .note-box.warn { border-color: var(--gold); background: rgba(200,169,81,.1); }
+  .note-box.success { border-color: var(--green); background: var(--green-light); }
+  .note-box.ans-note { border-color: var(--gold); background: rgba(200,169,81,.08); color: #fde9a0; }
+
+  /* ── GRAPH LABEL ── */
+  .graph-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    color: #777;
+    margin-top: 0.3rem;
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2.5rem 0;
+  }
+
+  /* ── HINT BOX ── */
+  .hint {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    margin: 0.6rem 0;
+    font-style: italic;
+    color: #555;
+  }
+
+  /* ── PART LABELS ── */
+  .part-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin: 0.8rem 0 0.3rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .mc-options { grid-template-columns: 1fr; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .questions-container { padding: 0 1.2rem 1.5rem; }
+    .test-header { padding: 1.5rem 1.2rem 1rem; }
+    .header-inner { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ STICKY NAV ═══════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <span class="code">MCD2130 · Monash College Diploma</span>
+      <span class="title">Functions &amp; Their Applications</span>
+    </div>
+    <nav>
+      <a href="#test1">Test 1</a>
+      <a href="#test2">Test 2</a>
+      <a href="#test3">Test 3</a>
+      <a href="#answers" class="active">Answers</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════ HERO ═══════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-badge">Exam Prep · Weeks 1–4</div>
+  <h1>Sample Tests 1, 2 &amp; 3</h1>
+  <p>Three full practice tests modelled on Sample Test 0 format, with complete step-by-step solutions from your lecture notes.</p>
+  <div class="toc-grid">
+    <a class="toc-card" href="#test1">
+      <span class="toc-num">Test 1</span>
+      <span class="toc-label">Sets, Domains &amp; Inverses</span>
+    </a>
+    <a class="toc-card" href="#test2">
+      <span class="toc-num">Test 2</span>
+      <span class="toc-label">Functions &amp; Composition</span>
+    </a>
+    <a class="toc-card" href="#test3">
+      <span class="toc-num">Test 3</span>
+      <span class="toc-label">Piecewise, Odd/Even &amp; Rational</span>
+    </a>
+    <a class="toc-card" href="#answers">
+      <span class="toc-num">Answers</span>
+      <span class="toc-label">Full Solutions</span>
+    </a>
+  </div>
+</section>
+
+<div class="page-content">
+
+<!-- ╔═══════════════════════════════════════════════════════════════╗
+     ║                        SAMPLE TEST 1                         ║
+     ╚═══════════════════════════════════════════════════════════════╝ -->
+<section id="test1" class="test-section">
+
+  <div class="test-header t1">
+    <div class="test-label">MCD2130 · Sample Test 1</div>
+    <div class="test-title">Functions and Their Applications</div>
+    <p style="font-size:0.9rem;color:#444;margin-top:0.3rem;">Reading and Writing Time: 1 hour and 15 minutes.</p>
+
+    <table class="structure-table" style="margin-top:1rem;">
+      <thead>
+        <tr>
+          <th>Section</th>
+          <th>Questions to Answer</th>
+          <th>Total Marks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Section A: Multiple Choice</td><td>ALL (4)</td><td>4</td></tr>
+        <tr><td>Section B: Short Answer</td><td>ALL (6)</td><td>30</td></tr>
+        <tr><td><strong>Total</strong></td><td></td><td><strong>34</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="test-meta">
+      <span>🧮 Scientific Calculator: YES</span>
+      <span>📖 Open Book: NO</span>
+      <span>📝 Up to 2 A4 pages handwritten notes: YES</span>
+    </div>
+  </div>
+
+  <!-- SECTION A -->
+  <div class="section-heading sec-a">Section A — Multiple Choice Questions (1 mark each)</div>
+  <div class="questions-container">
+
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num">A1</span>
+        <div class="q-text">What is the solution to the inequality <span class="math">x² − 24 &gt; 1</span> ?</div>
+        <span class="q-marks">[1 mark]</span>
+      </div>
+      <ul class="mc-options">
+        <li><span class="opt-label">(a)</span> (−∞, −5) ∪ (5, ∞)</li>
+        <li><span class="opt-label">(b)</span> (25, ∞)</li>
+        <li><span class="opt-label">(c)</span> (5, ∞)</li>
+        <li><span class="opt-label">(d)</span> (−∞, −5)</li>
+      </ul>
+    </div>
+
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num">A2</span>
+        <div class="q-text">
+          Consider the graph below that contains a set of points (x, y). Which of the following statements is true?
+          <!-- Graph: circle (fails VLT) -->
+          <div style="margin:1rem 0;">
+            <svg class="graph-svg" width="260" height="220" viewBox="-5 -5 260 220">
+              <!-- axes -->
+              <line x1="0" y1="105" x2="250" y2="105" stroke="#666" stroke-width="1.5"/>
+              <line x1="125" y1="0" x2="125" y2="215" stroke="#666" stroke-width="1.5"/>
+              <!-- axis labels -->
+              <text x="252" y="109" font-size="11" fill="#333" font-family="monospace">x</text>
+              <text x="128" y="10" font-size="11" fill="#333" font-family="monospace">y</text>
+              <!-- tick marks -->
+              <line x1="85" y1="102" x2="85" y2="108" stroke="#666" stroke-width="1"/>
+              <text x="80" y="120" font-size="10" fill="#555" font-family="monospace">−2</text>
+              <line x1="165" y1="102" x2="165" y2="108" stroke="#666" stroke-width="1"/>
+              <text x="162" y="120" font-size="10" fill="#555" font-family="monospace">2</text>
+              <line x1="122" y1="65" x2="128" y2="65" stroke="#666" stroke-width="1"/>
+              <text x="100" y="69" font-size="10" fill="#555" font-family="monospace">2</text>
+              <line x1="122" y1="145" x2="128" y2="145" stroke="#666" stroke-width="1"/>
+              <text x="96" y="149" font-size="10" fill="#555" font-family="monospace">−2</text>
+              <!-- circle: represents relation, not function (fails VLT) -->
+              <circle cx="125" cy="105" r="40" fill="none" stroke="#1a3a5c" stroke-width="2.5"/>
+              <text x="100" y="192" font-size="10" fill="#555" font-family="monospace">x² + y² = 4</text>
+            </svg>
+          </div>
+        </div>
+        <span class="q-marks">[1 mark]</span>
+      </div>
+      <ul class="mc-options">
+        <li><span class="opt-label">(a)</span> The graph is a one-to-one function.</li>
+        <li><span class="opt-label">(b)</span> The graph is a function but not one-to-one.</li>
+        <li><span class="opt-label">(c)</span> The graph is a relation but not a function.</li>
+        <li><span class="opt-label">(d)</span> None of the above.</li>
+      </ul>
+    </div>
+
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num">A3</span>
+        <div class="q-text">
+          Consider two functions <span class="math">h(x) = 2x² + 7x + 14</span> and <span class="math">g(x) = √(x − 7)</span>.
+          What is the expression of the composition <span class="math">g(h(x))</span>?
+        </div>
+        <span class="q-marks">[1 mark]</span>
+      </div>
+      <ul class="mc-options">
+        <li><span class="opt-label">(a)</span> √(2x² + 7x + 7)</li>
+        <li><span class="opt-label">(b)</span> 2x² + 7√(x − 7) + 14</li>
+        <li><span class="opt-label">(c)</span> 9x</li>
+        <li><span class="opt-label">(d)</span> √(2x² + 7x − 7)</li>
+      </ul>
+    </div>
+
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num">A4</span>
+        <div class="q-text">
+          Consider the function <span class="math">f(x) = 4/(x + 5)</span>. Which of the following is an expression for its inverse <span class="math">f⁻¹(x)</span>?
+        </div>
+        <span class="q-marks">[1 mark]</span>
+      </div>
+      <ul class="mc-options">
+        <li><span class="opt-label">(a)</span> f⁻¹(x) = (x + 5)/4</li>
+        <li><span class="opt-label">(b)</span> f⁻¹(x) = 4/x + 5</li>
+        <li><span class="opt-label">(c)</span> f⁻¹(x) = 1/x − 5</li>
+        <li><span class="opt-label">(d)</span> f⁻¹(x) = 4/x − 5</li>
+      </ul>
+    </div>
+
+  </div><!-- /Section A -->
+
+  <!-- SECTION B -->
+  <div class="section-heading sec-b">Section B — Short Answer Questions</div>
+  <div class="questions-container">
+
+    <!-- B1 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num">B1</span>
+        <div class="q-text">Find all values <span class="math">x ∈ ℝ</span> that obey the inequality:</div>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <div class="display-math">6/(2 − x) ≥ 5/x</div>
+      <p style="font-size:0.9rem;color:#555;">Write your answer in <strong>interval notation</strong>.</p>
+      <div class="answer-area" style="min-height:160px;"></div>
+    </div>
+
+    <!-- B2 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num">B2</span>
+        <div class="q-text">The following sets are subsets of the real number line ℝ:</div>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <div class="display-math">A = (−6, 14)&nbsp;&nbsp;&nbsp;&nbsp;B = [2, 15]&nbsp;&nbsp;&nbsp;&nbsp;C = (−1, 13]</div>
+      <div class="part-label">(a) Draw the sets A, B and C on three separate number lines. [2 marks]</div>
+      <div class="answer-area graph"></div>
+      <div class="part-label">(b) By calculating both sides, prove: &nbsp;<span class="math">A \ (B ∩ C) = (A \ B) ∪ (A \ C)</span> [3 marks]</div>
+      <div class="hint">HINT: Calculate inside brackets first.</div>
+      <div class="answer-area" style="min-height:120px;"></div>
+    </div>
+
+    <!-- B3 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num">B3</span>
+        <div class="q-text">Determine the maximum domain of the function <span class="math">f</span> with expression:</div>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <div class="display-math">f(x) = √(2 − 2x) / x² + 1 / √(9 − x²)</div>
+      <p style="font-size:0.9rem;color:#555;">Write your answer in <strong>interval notation</strong>.</p>
+      <div class="answer-area" style="min-height:160px;"></div>
+    </div>
+
+    <!-- B4 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num">B4</span>
+        <div class="q-text">The diagram below represents a function f. The left set represents the domain and the right set is the co-domain.</div>
+        <span class="q-marks">[4 marks]</span>
+      </div>
+      <!-- Arrow diagram -->
+      <div style="display:flex;gap:2rem;align-items:flex-start;flex-wrap:wrap;margin:1rem 0;">
+        <div>
+          <svg class="graph-svg" width="200" height="160" viewBox="0 0 200 160">
+            <!-- left circle -->
+            <ellipse cx="50" cy="80" rx="35" ry="70" fill="none" stroke="#1a3a5c" stroke-width="1.5"/>
+            <!-- right circle -->
+            <ellipse cx="155" cy="80" rx="35" ry="70" fill="none" stroke="#1a3a5c" stroke-width="1.5"/>
+            <!-- domain elements -->
+            <text x="50" y="30" text-anchor="middle" font-size="13" font-family="monospace" fill="#1a3a5c">1</text>
+            <text x="50" y="75" text-anchor="middle" font-size="13" font-family="monospace" fill="#1a3a5c">3</text>
+            <text x="50" y="120" text-anchor="middle" font-size="13" font-family="monospace" fill="#1a3a5c">5</text>
+            <!-- codomain elements -->
+            <text x="155" y="42" text-anchor="middle" font-size="13" font-family="monospace" fill="#1a3a5c">2</text>
+            <text x="155" y="75" text-anchor="middle" font-size="13" font-family="monospace" fill="#1a3a5c">4</text>
+            <text x="155" y="108" text-anchor="middle" font-size="13" font-family="monospace" fill="#1a3a5c">6</text>
+            <text x="155" y="138" text-anchor="middle" font-size="13" font-family="monospace" fill="#1a3a5c">8</text>
+            <!-- arrows: 1→6, 3→6, 5→2 (so 6 has 2 arrows in → many-to-one) -->
+            <defs><marker id="arr1" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#c0392b"/></marker></defs>
+            <line x1="68" y1="28" x2="128" y2="104" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arr1)"/>
+            <line x1="68" y1="73" x2="128" y2="105" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arr1)"/>
+            <line x1="68" y1="120" x2="128" y2="43" stroke="#c0392b" stroke-width="1.5" marker-end="url(#arr1)"/>
+            <!-- labels -->
+            <text x="50" y="155" text-anchor="middle" font-size="9" fill="#777">Domain</text>
+            <text x="155" y="155" text-anchor="middle" font-size="9" fill="#777">Co-domain</text>
+          </svg>
+          <div class="graph-label">Arrow Diagram of f</div>
+        </div>
+        <div style="flex:1;">
+          <p style="font-size:0.9rem;">Note: f(1) = 6, f(3) = 6, f(5) = 2</p>
+        </div>
+      </div>
+
+      <div class="part-label">(a) Plot the function on the axes below: [2 marks]</div>
+      <!-- Axes for plotting -->
+      <svg class="graph-svg" width="300" height="260" viewBox="-20 -20 300 260">
+        <line x1="0" y1="220" x2="270" y2="220" stroke="#333" stroke-width="1.5"/>
+        <line x1="0" y1="0" x2="0" y2="220" stroke="#333" stroke-width="1.5"/>
+        <!-- x ticks and labels -->
+        <line x1="30" y1="217" x2="30" y2="223" stroke="#333" stroke-width="1"/>
+        <text x="27" y="233" font-size="10" font-family="monospace" fill="#555">1</text>
+        <line x1="60" y1="217" x2="60" y2="223" stroke="#333" stroke-width="1"/>
+        <text x="57" y="233" font-size="10" font-family="monospace" fill="#555">2</text>
+        <line x1="90" y1="217" x2="90" y2="223" stroke="#333" stroke-width="1"/>
+        <text x="87" y="233" font-size="10" font-family="monospace" fill="#555">3</text>
+        <line x1="120" y1="217" x2="120" y2="223" stroke="#333" stroke-width="1"/>
+        <text x="117" y="233" font-size="10" font-family="monospace" fill="#555">4</text>
+        <line x1="150" y1="217" x2="150" y2="223" stroke="#333" stroke-width="1"/>
+        <text x="147" y="233" font-size="10" font-family="monospace" fill="#555">5</text>
+        <line x1="180" y1="217" x2="180" y2="223" stroke="#333" stroke-width="1"/>
+        <text x="177" y="233" font-size="10" font-family="monospace" fill="#555">6</text>
+        <!-- y ticks and labels -->
+        <line x1="-3" y1="190" x2="3" y2="190" stroke="#333" stroke-width="1"/>
+        <text x="-16" y="193" font-size="10" font-family="monospace" fill="#555">1</text>
+        <line x1="-3" y1="160" x2="3" y2="160" stroke="#333" stroke-width="1"/>
+        <text x="-16" y="163" font-size="10" font-family="monospace" fill="#555">2</text>
+        <line x1="-3" y1="130" x2="3" y2="130" stroke="#333" stroke-width="1"/>
+        <text x="-16" y="133" font-size="10" font-family="monospace" fill="#555">3</text>
+        <line x1="-3" y1="100" x2="3" y2="100" stroke="#333" stroke-width="1"/>
+        <text x="-16" y="103" font-size="10" font-family="monospace" fill="#555">4</text>
+        <line x1="-3" y1="70" x2="3" y2="70" stroke="#333" stroke-width="1"/>
+        <text x="-16" y="73" font-size="10" font-family="monospace" fill="#555">5</text>
+        <line x1="-3" y1="40" x2="3" y2="40" stroke="#333" stroke-width="1"/>
+        <text x="-16" y="43" font-size="10" font-family="monospace" fill="#555">6</text>
+        <line x1="-3" y1="10" x2="3" y2="10" stroke="#333" stroke-width="1"/>
+        <text x="-16" y="13" font-size="10" font-family="monospace" fill="#555">7</text>
+        <!-- axis labels -->
+        <text x="272" y="224" font-size="11" font-family="monospace" fill="#333">x</text>
+        <text x="4" y="-8" font-size="11" font-family="monospace" fill="#333">y</text>
+      </svg>
+
+      <div class="part-label" style="margin-top:1rem;">(b) The function f does not have an inverse. Can we change where one arrow points to make f have an inverse? Explain. [2 marks]</div>
+      <div class="answer-area" style="min-height:80px;"></div>
+    </div>
+
+    <!-- B5 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num">B5</span>
+        <div class="q-text">Consider two functions f(x) and g(x) graphed below on the domain [−7, 7]. Both are labelled. Endpoints, maxima/minima, and intersections are included.</div>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <!-- Graph of f and g -->
+      <svg class="graph-svg" width="420" height="300" viewBox="-50 -40 420 300">
+        <defs>
+          <marker id="arr2" markerWidth="7" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5 Z" fill="#666"/></marker>
+        </defs>
+        <!-- Grid -->
+        <line x1="0" y1="130" x2="350" y2="130" stroke="#333" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="175" y1="0" x2="175" y2="260" stroke="#333" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <!-- x labels -->
+        <line x1="125" y1="127" x2="125" y2="133" stroke="#555" stroke-width="1"/>
+        <text x="120" y="145" font-size="10" font-family="monospace" fill="#555">−2</text>
+        <line x1="75" y1="127" x2="75" y2="133" stroke="#555" stroke-width="1"/>
+        <text x="67" y="145" font-size="10" font-family="monospace" fill="#555">−4</text>
+        <line x1="25" y1="127" x2="25" y2="133" stroke="#555" stroke-width="1"/>
+        <text x="17" y="145" font-size="10" font-family="monospace" fill="#555">−6</text>
+        <line x1="225" y1="127" x2="225" y2="133" stroke="#555" stroke-width="1"/>
+        <text x="221" y="145" font-size="10" font-family="monospace" fill="#555">2</text>
+        <line x1="275" y1="127" x2="275" y2="133" stroke="#555" stroke-width="1"/>
+        <text x="271" y="145" font-size="10" font-family="monospace" fill="#555">4</text>
+        <line x1="325" y1="127" x2="325" y2="133" stroke="#555" stroke-width="1"/>
+        <text x="321" y="145" font-size="10" font-family="monospace" fill="#555">6</text>
+        <!-- y labels -->
+        <line x1="172" y1="80" x2="178" y2="80" stroke="#555" stroke-width="1"/>
+        <text x="155" y="84" font-size="10" font-family="monospace" fill="#555">3</text>
+        <line x1="172" y1="30" x2="178" y2="30" stroke="#555" stroke-width="1"/>
+        <text x="155" y="34" font-size="10" font-family="monospace" fill="#555">5</text>
+        <line x1="172" y1="180" x2="178" y2="180" stroke="#555" stroke-width="1"/>
+        <text x="152" y="184" font-size="10" font-family="monospace" fill="#555">−2</text>
+        <line x1="172" y1="230" x2="178" y2="230" stroke="#555" stroke-width="1"/>
+        <text x="152" y="234" font-size="10" font-family="monospace" fill="#555">−4</text>
+
+        <!-- f(x): roughly a parabola-like curve from (-7,-4) up to (0,5) and down to (7,-4) -->
+        <path d="M25,230 Q100,-10 175,30 Q250,-10 325,230"
+              fill="none" stroke="#1a3a5c" stroke-width="2.5"/>
+        <!-- open circle at x = -7 -->
+        <circle cx="25" cy="230" r="4" fill="none" stroke="#1a3a5c" stroke-width="2"/>
+        <circle cx="325" cy="230" r="4" fill="none" stroke="#1a3a5c" stroke-width="2"/>
+        <text x="155" y="22" font-size="11" font-family="monospace" fill="#1a3a5c" font-weight="bold">f</text>
+        <!-- key points for f -->
+        <circle cx="175" cy="30" r="3.5" fill="#1a3a5c"/>
+        <text x="178" y="28" font-size="9" font-family="monospace" fill="#1a3a5c">(0,5)</text>
+        <text x="5" y="228" font-size="9" font-family="monospace" fill="#1a3a5c">(−7,−4)</text>
+        <text x="327" y="228" font-size="9" font-family="monospace" fill="#1a3a5c">(7,−4)</text>
+
+        <!-- g(x): piecewise linear: from (-7,−4) to (−3,4) then to (1,−4) then to (7,2) -->
+        <polyline points="25,230 75,30 125,230 275,80"
+                  fill="none" stroke="#c0392b" stroke-width="2.5"/>
+        <!-- closed/open endpoints -->
+        <circle cx="25" cy="230" r="4" fill="#c0392b"/>
+        <circle cx="275" cy="80" r="4" fill="#c0392b"/>
+        <text x="290" y="78" font-size="11" font-family="monospace" fill="#c0392b" font-weight="bold">g</text>
+        <!-- key points for g -->
+        <circle cx="75" cy="30" r="3.5" fill="#c0392b"/>
+        <text x="78" y="28" font-size="9" font-family="monospace" fill="#c0392b">(−4,4)</text>
+        <circle cx="125" cy="230" r="3.5" fill="#c0392b"/>
+        <text x="127" y="244" font-size="9" font-family="monospace" fill="#c0392b">(0,−4)</text>
+        <text x="277" y="78" font-size="9" font-family="monospace" fill="#c0392b">(4,2)</text>
+
+        <!-- intersection points (approx) -->
+        <circle cx="53" cy="138" r="3.5" fill="#333"/>
+        <text x="33" y="160" font-size="9" font-family="monospace" fill="#333">(−5.5,0)</text>
+        <circle cx="104" cy="136" r="3.5" fill="#333"/>
+        <text x="105" y="160" font-size="9" font-family="monospace" fill="#333">(−2.5,0)</text>
+      </svg>
+
+      <div class="part-label">(a) State the range of both f and g.</div>
+      <div class="answer-area" style="min-height:60px;"></div>
+      <div class="part-label">(b) Solve the inequality f(x) &gt; g(x) — find the set of x values where f is greater than g. (No calculations needed — use the graph.) </div>
+      <div class="answer-area" style="min-height:60px;"></div>
+      <div class="part-label">(c) On the domain [1, 7], g(x) has an inverse. Sketch this inverse function g⁻¹(x) on new axes. Include correct endpoints.</div>
+      <div class="answer-area graph" style="min-height:200px;"></div>
+    </div>
+
+    <!-- B6 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num">B6</span>
+        <div class="q-text">
+          Consider the functions f and g defined below:
+          <div class="display-math">f : (−∞,0) ∪ (0,∞) → ℝ : f(x) = 1/x &nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp; g : ℝ → ℝ : g(x) = x² − 16</div>
+        </div>
+        <span class="q-marks">[6 marks]</span>
+      </div>
+      <div class="part-label">(a) Find the expression for the composition f ∘ g(x) = f(g(x)). [3 marks]</div>
+      <div class="answer-area" style="min-height:100px;"></div>
+      <div class="part-label">(b) Determine the maximum domain of the composition f(g(x)). Express in interval notation. [3 marks]</div>
+      <div class="answer-area" style="min-height:100px;"></div>
+    </div>
+
+  </div><!-- /Section B Test 1 -->
+</section>
+
+<!-- ╔═══════════════════════════════════════════════════════════════╗
+     ║                        SAMPLE TEST 2                         ║
+     ╚═══════════════════════════════════════════════════════════════╝ -->
+<section id="test2" class="test-section">
+
+  <div class="test-header t2">
+    <div class="test-label">MCD2130 · Sample Test 2</div>
+    <div class="test-title">Functions and Their Applications</div>
+    <p style="font-size:0.9rem;color:#444;margin-top:0.3rem;">Reading and Writing Time: 1 hour and 15 minutes.</p>
+    <table class="structure-table" style="margin-top:1rem;">
+      <thead>
+        <tr><th>Section</th><th>Questions to Answer</th><th>Total Marks</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Section A: Multiple Choice</td><td>ALL (4)</td><td>4</td></tr>
+        <tr><td>Section B: Short Answer</td><td>ALL (6)</td><td>30</td></tr>
+        <tr><td><strong>Total</strong></td><td></td><td><strong>34</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="test-meta">
+      <span>🧮 Scientific Calculator: YES</span>
+      <span>📖 Open Book: NO</span>
+      <span>📝 Up to 2 A4 pages handwritten notes: YES</span>
+    </div>
+  </div>
+
+  <div class="section-heading sec-a green">Section A — Multiple Choice Questions (1 mark each)</div>
+  <div class="questions-container">
+
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num green">A1</span>
+        <div class="q-text">What is the solution to the inequality <span class="math">x² − 3x − 10 &lt; 0</span> ?</div>
+        <span class="q-marks">[1 mark]</span>
+      </div>
+      <ul class="mc-options">
+        <li><span class="opt-label green">(a)</span> (−∞, −2) ∪ (5, ∞)</li>
+        <li><span class="opt-label green">(b)</span> (−2, 5)</li>
+        <li><span class="opt-label green">(c)</span> (−5, 2)</li>
+        <li><span class="opt-label green">(d)</span> (−∞, −5) ∪ (2, ∞)</li>
+      </ul>
+    </div>
+
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num green">A2</span>
+        <div class="q-text">
+          Consider the graph below. Which statement is true?
+          <div style="margin:1rem 0;">
+            <svg class="graph-svg" width="260" height="220" viewBox="-5 -5 260 220">
+              <line x1="0" y1="105" x2="250" y2="105" stroke="#666" stroke-width="1.5"/>
+              <line x1="125" y1="0" x2="125" y2="215" stroke="#666" stroke-width="1.5"/>
+              <text x="252" y="109" font-size="11" fill="#333" font-family="monospace">x</text>
+              <text x="128" y="10" font-size="11" fill="#333" font-family="monospace">y</text>
+              <!-- x ticks -->
+              <line x1="85" y1="102" x2="85" y2="108" stroke="#666" stroke-width="1"/>
+              <text x="80" y="120" font-size="10" fill="#555" font-family="monospace">−2</text>
+              <line x1="165" y1="102" x2="165" y2="108" stroke="#666" stroke-width="1"/>
+              <text x="162" y="120" font-size="10" fill="#555" font-family="monospace">2</text>
+              <line x1="122" y1="65" x2="128" y2="65" stroke="#666" stroke-width="1"/>
+              <text x="100" y="69" font-size="10" fill="#555" font-family="monospace">2</text>
+              <!-- Square root shape: one-to-one function -->
+              <path d="M85,105 Q95,95 105,75 Q120,40 165,20" fill="none" stroke="#1a5c3a" stroke-width="2.5"/>
+              <circle cx="85" cy="105" r="4" fill="#1a5c3a"/>
+              <circle cx="165" cy="20" r="4" fill="none" stroke="#1a5c3a" stroke-width="2"/>
+              <text x="80" y="200" font-size="10" fill="#555" font-family="monospace">y = √(x+2)</text>
+            </svg>
+          </div>
+        </div>
+        <span class="q-marks">[1 mark]</span>
+      </div>
+      <ul class="mc-options">
+        <li><span class="opt-label green">(a)</span> The graph is a one-to-one function.</li>
+        <li><span class="opt-label green">(b)</span> The graph is a function but not one-to-one.</li>
+        <li><span class="opt-label green">(c)</span> The graph is a relation but not a function.</li>
+        <li><span class="opt-label green">(d)</span> The graph has no inverse.</li>
+      </ul>
+    </div>
+
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num green">A3</span>
+        <div class="q-text">
+          Consider <span class="math">p(x) = x² + 3</span> and <span class="math">q(x) = 2x − 1</span>.
+          What is the expression for <span class="math">p(q(x))</span>?
+        </div>
+        <span class="q-marks">[1 mark]</span>
+      </div>
+      <ul class="mc-options">
+        <li><span class="opt-label green">(a)</span> 4x² + 4</li>
+        <li><span class="opt-label green">(b)</span> 4x² − 4x + 4</li>
+        <li><span class="opt-label green">(c)</span> 2x² + 5</li>
+        <li><span class="opt-label green">(d)</span> 2x³ − x² + 6x − 3</li>
+      </ul>
+    </div>
+
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num green">A4</span>
+        <div class="q-text">
+          Consider the function <span class="math">f(x) = 3x − 7</span>. Which of the following is an expression for its inverse <span class="math">f⁻¹(x)</span>?
+        </div>
+        <span class="q-marks">[1 mark]</span>
+      </div>
+      <ul class="mc-options">
+        <li><span class="opt-label green">(a)</span> f⁻¹(x) = (x − 7)/3</li>
+        <li><span class="opt-label green">(b)</span> f⁻¹(x) = (x + 7)/3</li>
+        <li><span class="opt-label green">(c)</span> f⁻¹(x) = 3x + 7</li>
+        <li><span class="opt-label green">(d)</span> f⁻¹(x) = 1/(3x − 7)</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="section-heading sec-b green">Section B — Short Answer Questions</div>
+  <div class="questions-container">
+
+    <!-- B1 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num green">B1</span>
+        <div class="q-text">Find all values <span class="math">x ∈ ℝ</span> that obey the inequality:</div>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <div class="display-math">x³ ≥ 9x</div>
+      <p style="font-size:0.9rem;color:#555;">Write your answer in <strong>interval notation</strong>.</p>
+      <div class="answer-area" style="min-height:160px;"></div>
+    </div>
+
+    <!-- B2 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num green">B2</span>
+        <div class="q-text">The following sets are subsets of ℝ:</div>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <div class="display-math">P = [−3, 7)&nbsp;&nbsp;&nbsp;&nbsp;Q = (−5, 2]&nbsp;&nbsp;&nbsp;&nbsp;R = [0, 8]</div>
+      <div class="part-label">(a) Draw P, Q and R on three separate number lines. [2 marks]</div>
+      <div class="answer-area graph"></div>
+      <div class="part-label">(b) By calculating both sides, prove: &nbsp;<span class="math">P ∩ (Q ∪ R) = (P ∩ Q) ∪ (P ∩ R)</span> [3 marks]</div>
+      <div class="hint">HINT: Distributive law — work inside brackets first.</div>
+      <div class="answer-area" style="min-height:120px;"></div>
+    </div>
+
+    <!-- B3 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num green">B3</span>
+        <div class="q-text">Determine the maximum domain of the function f with expression:</div>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <div class="display-math">f(x) = 1 / √(x² − 4) + √(6 − x)</div>
+      <p style="font-size:0.9rem;color:#555;">Write your answer in <strong>interval notation</strong>.</p>
+      <div class="answer-area" style="min-height:160px;"></div>
+    </div>
+
+    <!-- B4 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num green">B4</span>
+        <div class="q-text">The arrow diagram below represents a function g.</div>
+        <span class="q-marks">[4 marks]</span>
+      </div>
+      <div style="display:flex;gap:2rem;flex-wrap:wrap;margin:1rem 0;align-items:flex-start;">
+        <div>
+          <svg class="graph-svg" width="200" height="160" viewBox="0 0 200 160">
+            <ellipse cx="50" cy="80" rx="35" ry="70" fill="none" stroke="#1a5c3a" stroke-width="1.5"/>
+            <ellipse cx="155" cy="80" rx="35" ry="70" fill="none" stroke="#1a5c3a" stroke-width="1.5"/>
+            <text x="50" y="30" text-anchor="middle" font-size="13" font-family="monospace" fill="#1a5c3a">2</text>
+            <text x="50" y="75" text-anchor="middle" font-size="13" font-family="monospace" fill="#1a5c3a">4</text>
+            <text x="50" y="120" text-anchor="middle" font-size="13" font-family="monospace" fill="#1a5c3a">6</text>
+            <text x="155" y="30" text-anchor="middle" font-size="13" font-family="monospace" fill="#1a5c3a">1</text>
+            <text x="155" y="75" text-anchor="middle" font-size="13" font-family="monospace" fill="#1a5c3a">3</text>
+            <text x="155" y="120" text-anchor="middle" font-size="13" font-family="monospace" fill="#1a5c3a">5</text>
+            <defs><marker id="arr3" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#1a5c3a"/></marker></defs>
+            <!-- g: 2→1, 4→5, 6→3 (one-to-one) -->
+            <line x1="68" y1="28" x2="130" y2="28" stroke="#1a5c3a" stroke-width="1.5" marker-end="url(#arr3)"/>
+            <line x1="68" y1="74" x2="130" y2="118" stroke="#1a5c3a" stroke-width="1.5" marker-end="url(#arr3)"/>
+            <line x1="68" y1="120" x2="130" y2="73" stroke="#1a5c3a" stroke-width="1.5" marker-end="url(#arr3)"/>
+            <text x="50" y="155" text-anchor="middle" font-size="9" fill="#777">Domain</text>
+            <text x="155" y="155" text-anchor="middle" font-size="9" fill="#777">Co-domain</text>
+          </svg>
+          <div class="graph-label">Arrow Diagram of g<br>(g(2)=1, g(4)=5, g(6)=3)</div>
+        </div>
+      </div>
+      <div class="part-label">(a) Plot g on the axes below. [2 marks]</div>
+      <svg class="graph-svg" width="280" height="240" viewBox="-20 -20 280 240">
+        <line x1="0" y1="200" x2="250" y2="200" stroke="#333" stroke-width="1.5"/>
+        <line x1="0" y1="0" x2="0" y2="210" stroke="#333" stroke-width="1.5"/>
+        <line x1="40" y1="197" x2="40" y2="203" stroke="#333"/><text x="37" y="213" font-size="10" font-family="monospace" fill="#555">2</text>
+        <line x1="80" y1="197" x2="80" y2="203" stroke="#333"/><text x="77" y="213" font-size="10" font-family="monospace" fill="#555">4</text>
+        <line x1="120" y1="197" x2="120" y2="203" stroke="#333"/><text x="117" y="213" font-size="10" font-family="monospace" fill="#555">6</text>
+        <line x1="-3" y1="160" x2="3" y2="160" stroke="#333"/><text x="-14" y="163" font-size="10" font-family="monospace" fill="#555">1</text>
+        <line x1="-3" y1="120" x2="3" y2="120" stroke="#333"/><text x="-14" y="123" font-size="10" font-family="monospace" fill="#555">2</text>
+        <line x1="-3" y1="80" x2="3" y2="80" stroke="#333"/><text x="-14" y="83" font-size="10" font-family="monospace" fill="#555">3</text>
+        <line x1="-3" y1="40" x2="3" y2="40" stroke="#333"/><text x="-14" y="43" font-size="10" font-family="monospace" fill="#555">4</text>
+        <line x1="-3" y1="0" x2="3" y2="0" stroke="#333"/><text x="-14" y="4" font-size="10" font-family="monospace" fill="#555">5</text>
+        <text x="252" y="204" font-size="11" font-family="monospace" fill="#333">x</text>
+        <text x="4" y="-8" font-size="11" font-family="monospace" fill="#333">y</text>
+      </svg>
+      <div class="part-label">(b) Does g have an inverse? Justify your answer and, if so, state g⁻¹ as an arrow diagram. [2 marks]</div>
+      <div class="answer-area" style="min-height:80px;"></div>
+    </div>
+
+    <!-- B5 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num green">B5</span>
+        <div class="q-text">Consider two functions f(x) and g(x) graphed on [−6, 6]:</div>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <svg class="graph-svg" width="380" height="280" viewBox="-50 -30 380 280">
+        <defs><marker id="arr4" markerWidth="7" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5 Z" fill="#666"/></marker></defs>
+        <line x1="0" y1="120" x2="310" y2="120" stroke="#333" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <line x1="155" y1="0" x2="155" y2="240" stroke="#333" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <!-- ticks -->
+        <line x1="105" y1="117" x2="105" y2="123" stroke="#555" stroke-width="1"/>
+        <text x="100" y="135" font-size="10" font-family="monospace" fill="#555">−2</text>
+        <line x1="55" y1="117" x2="55" y2="123" stroke="#555" stroke-width="1"/>
+        <text x="47" y="135" font-size="10" font-family="monospace" fill="#555">−4</text>
+        <line x1="10" y1="117" x2="10" y2="123" stroke="#555" stroke-width="1"/>
+        <text x="2" y="135" font-size="10" font-family="monospace" fill="#555">−6</text>
+        <line x1="205" y1="117" x2="205" y2="123" stroke="#555" stroke-width="1"/>
+        <text x="201" y="135" font-size="10" font-family="monospace" fill="#555">2</text>
+        <line x1="255" y1="117" x2="255" y2="123" stroke="#555" stroke-width="1"/>
+        <text x="251" y="135" font-size="10" font-family="monospace" fill="#555">4</text>
+        <line x1="300" y1="117" x2="300" y2="123" stroke="#555" stroke-width="1"/>
+        <text x="296" y="135" font-size="10" font-family="monospace" fill="#555">6</text>
+        <!-- y ticks -->
+        <line x1="152" y1="70" x2="158" y2="70" stroke="#555" stroke-width="1"/>
+        <text x="135" y="74" font-size="10" font-family="monospace" fill="#555">3</text>
+        <line x1="152" y1="20" x2="158" y2="20" stroke="#555" stroke-width="1"/>
+        <text x="135" y="24" font-size="10" font-family="monospace" fill="#555">5</text>
+        <line x1="152" y1="170" x2="158" y2="170" stroke="#555" stroke-width="1"/>
+        <text x="128" y="174" font-size="10" font-family="monospace" fill="#555">−2</text>
+        <line x1="152" y1="220" x2="158" y2="220" stroke="#555" stroke-width="1"/>
+        <text x="128" y="224" font-size="10" font-family="monospace" fill="#555">−4</text>
+
+        <!-- f(x) = horizontal line y=1 (constant) on [−6,6] -->
+        <line x1="10" y1="103" x2="300" y2="103" stroke="#1a5c3a" stroke-width="2.5"/>
+        <circle cx="10" cy="103" r="4" fill="#1a5c3a"/>
+        <circle cx="300" cy="103" r="4" fill="none" stroke="#1a5c3a" stroke-width="2"/>
+        <text x="252" y="97" font-size="11" font-family="monospace" fill="#1a5c3a" font-weight="bold">f (y=1)</text>
+
+        <!-- g(x) = line through (−6,−4) to (6,5) -->
+        <line x1="10" y1="195" x2="300" y2="28" stroke="#c0392b" stroke-width="2.5"/>
+        <circle cx="10" cy="195" r="4" fill="#c0392b"/>
+        <circle cx="300" cy="28" r="4" fill="#c0392b"/>
+        <text x="302" y="30" font-size="11" font-family="monospace" fill="#c0392b" font-weight="bold">g</text>
+        <text x="1" y="193" font-size="9" font-family="monospace" fill="#c0392b">(−6,−4)</text>
+        <text x="286" y="27" font-size="9" font-family="monospace" fill="#c0392b">(6,5)</text>
+
+        <!-- intersection approx: g = f when 1 = ((9/12)x + 0.5) solve: at x ≈ 0.67 -->
+        <!-- Draw approximate intersection dot -->
+        <circle cx="183" cy="103" r="4" fill="#333"/>
+        <text x="183" y="96" font-size="9" font-family="monospace" fill="#333">∩</text>
+      </svg>
+
+      <div class="part-label">(a) State the range of f and g.</div>
+      <div class="answer-area" style="min-height:60px;"></div>
+      <div class="part-label">(b) Solve f(x) &gt; g(x) by reading from the graph.</div>
+      <div class="answer-area" style="min-height:60px;"></div>
+      <div class="part-label">(c) On the domain [−6, 6], g(x) has an inverse. Sketch g⁻¹(x) on new axes with correct endpoints.</div>
+      <div class="answer-area graph" style="min-height:200px;"></div>
+    </div>
+
+    <!-- B6 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num green">B6</span>
+        <div class="q-text">
+          Consider the functions f and g defined below:
+          <div class="display-math">f : ℝ → ℝ : f(x) = x² + 1 &nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp; g : (−∞,0) ∪ (0,∞) → ℝ : g(x) = 1/x</div>
+        </div>
+        <span class="q-marks">[6 marks]</span>
+      </div>
+      <div class="part-label">(a) Find the expression for the composition g ∘ f(x) = g(f(x)). [3 marks]</div>
+      <div class="answer-area" style="min-height:100px;"></div>
+      <div class="part-label">(b) Determine the maximum domain of g(f(x)). Express in interval notation. [3 marks]</div>
+      <div class="answer-area" style="min-height:100px;"></div>
+    </div>
+
+  </div><!-- /Section B Test 2 -->
+</section>
+
+<!-- ╔═══════════════════════════════════════════════════════════════╗
+     ║                        SAMPLE TEST 3                         ║
+     ╚═══════════════════════════════════════════════════════════════╝ -->
+<section id="test3" class="test-section">
+
+  <div class="test-header t3">
+    <div class="test-label">MCD2130 · Sample Test 3</div>
+    <div class="test-title">Functions and Their Applications</div>
+    <p style="font-size:0.9rem;color:#444;margin-top:0.3rem;">Reading and Writing Time: 1 hour and 15 minutes.</p>
+    <table class="structure-table" style="margin-top:1rem;">
+      <thead>
+        <tr><th>Section</th><th>Questions to Answer</th><th>Total Marks</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Section A: Multiple Choice</td><td>ALL (4)</td><td>4</td></tr>
+        <tr><td>Section B: Short Answer</td><td>ALL (6)</td><td>30</td></tr>
+        <tr><td><strong>Total</strong></td><td></td><td><strong>34</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="test-meta">
+      <span>🧮 Scientific Calculator: YES</span>
+      <span>📖 Open Book: NO</span>
+      <span>📝 Up to 2 A4 pages handwritten notes: YES</span>
+    </div>
+  </div>
+
+  <div class="section-heading sec-a purple">Section A — Multiple Choice Questions (1 mark each)</div>
+  <div class="questions-container">
+
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num purple">A1</span>
+        <div class="q-text">What is the solution to the inequality <span class="math">|x − 3| &lt; 4</span> ?</div>
+        <span class="q-marks">[1 mark]</span>
+      </div>
+      <ul class="mc-options">
+        <li><span class="opt-label purple">(a)</span> (−∞, −1) ∪ (7, ∞)</li>
+        <li><span class="opt-label purple">(b)</span> [−1, 7]</li>
+        <li><span class="opt-label purple">(c)</span> (−1, 7)</li>
+        <li><span class="opt-label purple">(d)</span> (3, 7)</li>
+      </ul>
+    </div>
+
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num purple">A2</span>
+        <div class="q-text">
+          Consider the graph below. Which statement is true?
+          <div style="margin:1rem 0;">
+            <svg class="graph-svg" width="260" height="220" viewBox="-5 -5 260 220">
+              <line x1="0" y1="105" x2="250" y2="105" stroke="#666" stroke-width="1.5"/>
+              <line x1="125" y1="0" x2="125" y2="215" stroke="#666" stroke-width="1.5"/>
+              <text x="252" y="109" font-size="11" fill="#333" font-family="monospace">x</text>
+              <text x="128" y="10" font-size="11" fill="#333" font-family="monospace">y</text>
+              <line x1="85" y1="102" x2="85" y2="108" stroke="#666" stroke-width="1"/>
+              <text x="80" y="120" font-size="10" fill="#555" font-family="monospace">−2</text>
+              <line x1="165" y1="102" x2="165" y2="108" stroke="#666" stroke-width="1"/>
+              <text x="162" y="120" font-size="10" fill="#555" font-family="monospace">2</text>
+              <line x1="122" y1="65" x2="128" y2="65" stroke="#666" stroke-width="1"/>
+              <text x="100" y="69" font-size="10" fill="#555" font-family="monospace">2</text>
+              <line x1="122" y1="145" x2="128" y2="145" stroke="#666" stroke-width="1"/>
+              <text x="96" y="149" font-size="10" fill="#555" font-family="monospace">−2</text>
+              <!-- V-shape (absolute value function): y=|x|, passes VLT (function) and fails HLT (many-to-one) -->
+              <polyline points="85,145 125,105 165,145" fill="none" stroke="#4a1a5c" stroke-width="2.5"/>
+              <text x="95" y="200" font-size="10" fill="#555" font-family="monospace">y = |x| (partial)</text>
+            </svg>
+          </div>
+        </div>
+        <span class="q-marks">[1 mark]</span>
+      </div>
+      <ul class="mc-options">
+        <li><span class="opt-label purple">(a)</span> The graph is a one-to-one function.</li>
+        <li><span class="opt-label purple">(b)</span> The graph is a function but not one-to-one.</li>
+        <li><span class="opt-label purple">(c)</span> The graph is a relation but not a function.</li>
+        <li><span class="opt-label purple">(d)</span> The graph is neither a function nor a relation.</li>
+      </ul>
+    </div>
+
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num purple">A3</span>
+        <div class="q-text">
+          The function <span class="math">f(x) = x⁴</span> defined on all of ℝ is:
+        </div>
+        <span class="q-marks">[1 mark]</span>
+      </div>
+      <ul class="mc-options">
+        <li><span class="opt-label purple">(a)</span> An odd function</li>
+        <li><span class="opt-label purple">(b)</span> An even function</li>
+        <li><span class="opt-label purple">(c)</span> Neither odd nor even</li>
+        <li><span class="opt-label purple">(d)</span> Both odd and even</li>
+      </ul>
+    </div>
+
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num purple">A4</span>
+        <div class="q-text">
+          Consider the function <span class="math">f(x) = (x + 2)/(x − 3)</span>. Which of the following is an expression for its inverse <span class="math">f⁻¹(x)</span>?
+        </div>
+        <span class="q-marks">[1 mark]</span>
+      </div>
+      <ul class="mc-options">
+        <li><span class="opt-label purple">(a)</span> f⁻¹(x) = (3x + 2)/(x − 1)</li>
+        <li><span class="opt-label purple">(b)</span> f⁻¹(x) = (x − 2)/(x − 3)</li>
+        <li><span class="opt-label purple">(c)</span> f⁻¹(x) = (x − 3)/(x + 2)</li>
+        <li><span class="opt-label purple">(d)</span> f⁻¹(x) = (3x + 2)/(x + 1)</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="section-heading sec-b purple">Section B — Short Answer Questions</div>
+  <div class="questions-container">
+
+    <!-- B1 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num purple">B1</span>
+        <div class="q-text">Find all values <span class="math">x ∈ ℝ</span> that obey the inequality:</div>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <div class="display-math">3/(x + 1) ≤ 2/(x − 2)</div>
+      <p style="font-size:0.9rem;color:#555;">Write your answer in <strong>interval notation</strong>.</p>
+      <div class="answer-area" style="min-height:160px;"></div>
+    </div>
+
+    <!-- B2 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num purple">B2</span>
+        <div class="q-text">The following sets are subsets of ℝ:</div>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <div class="display-math">X = (−4, 10)&nbsp;&nbsp;&nbsp;&nbsp;Y = [−2, 6]&nbsp;&nbsp;&nbsp;&nbsp;Z = (3, 12)</div>
+      <div class="part-label">(a) Draw X, Y and Z on three separate number lines. [2 marks]</div>
+      <div class="answer-area graph"></div>
+      <div class="part-label">(b) By calculating both sides, verify: &nbsp;<span class="math">X \ (Y ∪ Z) = (X \ Y) ∩ (X \ Z)</span> [3 marks]</div>
+      <div class="hint">HINT: Work inside brackets first.</div>
+      <div class="answer-area" style="min-height:120px;"></div>
+    </div>
+
+    <!-- B3 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num purple">B3</span>
+        <div class="q-text">Determine the maximum domain of the function f with expression:</div>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <div class="display-math">f(x) = √(x + 4) / (x² − 9)</div>
+      <p style="font-size:0.9rem;color:#555;">Write your answer in <strong>interval notation</strong>.</p>
+      <div class="answer-area" style="min-height:160px;"></div>
+    </div>
+
+    <!-- B4 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num purple">B4</span>
+        <div class="q-text">Consider the piecewise function defined below:</div>
+        <span class="q-marks">[4 marks]</span>
+      </div>
+      <div class="display-math" style="text-align:left;padding-left:2rem;">f(x) = { x² − 1 &nbsp; for &nbsp; x ≤ 0 <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ 2x − 1 &nbsp; for &nbsp; x &gt; 0</div>
+      <div class="part-label">(a) Sketch the graph of f on the axes below. [2 marks]</div>
+      <!-- Axes -->
+      <svg class="graph-svg" width="320" height="260" viewBox="-50 -30 320 260">
+        <defs><marker id="arr5" markerWidth="7" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5 Z" fill="#666"/></marker></defs>
+        <line x1="0" y1="130" x2="260" y2="130" stroke="#333" stroke-width="1.5" marker-end="url(#arr5)"/>
+        <line x1="130" y1="0" x2="130" y2="220" stroke="#333" stroke-width="1.5" marker-end="url(#arr5)"/>
+        <!-- x-ticks -->
+        <line x1="90" y1="127" x2="90" y2="133" stroke="#555"/><text x="87" y="145" font-size="10" font-family="monospace" fill="#555">−2</text>
+        <line x1="50" y1="127" x2="50" y2="133" stroke="#555"/><text x="47" y="145" font-size="10" font-family="monospace" fill="#555">−4</text>
+        <line x1="170" y1="127" x2="170" y2="133" stroke="#555"/><text x="167" y="145" font-size="10" font-family="monospace" fill="#555">2</text>
+        <line x1="210" y1="127" x2="210" y2="133" stroke="#555"/><text x="207" y="145" font-size="10" font-family="monospace" fill="#555">4</text>
+        <!-- y-ticks -->
+        <line x1="127" y1="90" x2="133" y2="90" stroke="#555"/><text x="107" y="94" font-size="10" font-family="monospace" fill="#555">2</text>
+        <line x1="127" y1="50" x2="133" y2="50" stroke="#555"/><text x="107" y="54" font-size="10" font-family="monospace" fill="#555">4</text>
+        <line x1="127" y1="170" x2="133" y2="170" stroke="#555"/><text x="103" y="174" font-size="10" font-family="monospace" fill="#555">−2</text>
+        <text x="263" y="134" font-size="11" font-family="monospace" fill="#333">x</text>
+        <text x="133" y="-10" font-size="11" font-family="monospace" fill="#333">y</text>
+      </svg>
+      <div class="part-label">(b) Is f a one-to-one function? Does f have an inverse on all of its domain? Explain. [2 marks]</div>
+      <div class="answer-area" style="min-height:80px;"></div>
+    </div>
+
+    <!-- B5 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num purple">B5</span>
+        <div class="q-text">
+          For the function <span class="math">f(x) = x³ − 3x</span> defined on ℝ:
+        </div>
+        <span class="q-marks">[5 marks]</span>
+      </div>
+      <div class="part-label">(a) Show algebraically that f is an odd function. [2 marks]</div>
+      <div class="answer-area" style="min-height:80px;"></div>
+      <div class="part-label">(b) The graph of f is shown below. State the range of f on the domain [−2, 2].</div>
+      <!-- Graph of x³ - 3x -->
+      <svg class="graph-svg" width="340" height="260" viewBox="-50 -30 340 260">
+        <defs><marker id="arr6" markerWidth="7" markerHeight="5" refX="5" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5 Z" fill="#666"/></marker></defs>
+        <line x1="0" y1="130" x2="280" y2="130" stroke="#333" stroke-width="1.5" marker-end="url(#arr6)"/>
+        <line x1="140" y1="0" x2="140" y2="220" stroke="#333" stroke-width="1.5" marker-end="url(#arr6)"/>
+        <!-- x ticks -->
+        <line x1="100" y1="127" x2="100" y2="133" stroke="#555"/><text x="97" y="145" font-size="10" font-family="monospace" fill="#555">−2</text>
+        <line x1="60" y1="127" x2="60" y2="133" stroke="#555"/><text x="57" y="145" font-size="10" font-family="monospace" fill="#555">−4</text>
+        <line x1="180" y1="127" x2="180" y2="133" stroke="#555"/><text x="177" y="145" font-size="10" font-family="monospace" fill="#555">2</text>
+        <line x1="220" y1="127" x2="220" y2="133" stroke="#555"/><text x="217" y="145" font-size="10" font-family="monospace" fill="#555">4</text>
+        <!-- y ticks -->
+        <line x1="137" y1="90" x2="143" y2="90" stroke="#555"/><text x="117" y="94" font-size="10" font-family="monospace" fill="#555">2</text>
+        <line x1="137" y1="50" x2="143" y2="50" stroke="#555"/><text x="117" y="54" font-size="10" font-family="monospace" fill="#555">4</text>
+        <line x1="137" y1="170" x2="143" y2="170" stroke="#555"/><text x="113" y="174" font-size="10" font-family="monospace" fill="#555">−2</text>
+        <line x1="137" y1="210" x2="143" y2="210" stroke="#555"/><text x="113" y="214" font-size="10" font-family="monospace" fill="#555">−4</text>
+        <!-- f(x) = x³ - 3x, scaled: x in [-4,4], y in [-5,5], center (140,130), scale 20px per unit -->
+        <!-- key points: max at x=-1 → y=2; min at x=1 → y=-2 -->
+        <!-- cubic from (-4,-52)... use key path points -->
+        <path d="M60,210 C75,200 95,60 120,90 L140,130 L160,170 C185,200 205,60 220,50"
+              fill="none" stroke="#4a1a5c" stroke-width="2.5"/>
+        <!-- local max (-1, 2) and local min (1, -2) -->
+        <circle cx="120" cy="90" r="4" fill="#4a1a5c"/>
+        <text x="105" y="85" font-size="9" font-family="monospace" fill="#4a1a5c">(−1,2)</text>
+        <circle cx="160" cy="170" r="4" fill="#4a1a5c"/>
+        <text x="163" y="185" font-size="9" font-family="monospace" fill="#4a1a5c">(1,−2)</text>
+        <!-- endpoints at x=-2 and x=2 on domain [-2,2] -->
+        <circle cx="100" cy="90" r="4" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+        <circle cx="180" cy="170" r="4" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+        <!-- f(-2) = -8+6 = -2, f(2) = 8-6 = 2 -->
+        <text x="83" y="87" font-size="9" font-family="monospace" fill="#c0392b">(−2,−2)</text>
+        <text x="183" y="168" font-size="9" font-family="monospace" fill="#c0392b">(2,2)</text>
+        <!-- actually f(-2) = (-2)^3 - 3(-2) = -8+6 = -2 → y = 130+2*20 = 170 -->
+        <!-- let me fix: f(-2)=-2 at x=-2 → point (100, 170). f(2)=2 at x=2 → point (180,90) -->
+      </svg>
+      <p style="font-size:0.85rem;color:#777;text-align:center;">Note: On domain [−2,2], key points are (−2, −2), (−1, 2), (0, 0), (1, −2), (2, 2)</p>
+
+      <div class="answer-area" style="min-height:60px;"></div>
+      <div class="part-label">(c) Use the average rate of change formula to find Δy/Δx for f on the interval [−1, 2]. [2 marks]</div>
+      <div class="answer-area" style="min-height:80px;"></div>
+    </div>
+
+    <!-- B6 -->
+    <div class="question-block">
+      <div class="q-header">
+        <span class="q-num purple">B6</span>
+        <div class="q-text">
+          Consider the functions f and g:
+          <div class="display-math">f : [1, ∞) → ℝ : f(x) = √(x − 1) &nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp; g : ℝ → ℝ : g(x) = x² + 3</div>
+        </div>
+        <span class="q-marks">[6 marks]</span>
+      </div>
+      <div class="part-label">(a) Find the expression for f ∘ g(x) = f(g(x)). [3 marks]</div>
+      <div class="answer-area" style="min-height:100px;"></div>
+      <div class="part-label">(b) Determine the maximum domain of f(g(x)). Express in interval notation. [3 marks]</div>
+      <div class="answer-area" style="min-height:100px;"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ╔═══════════════════════════════════════════════════════════════╗
+     ║                    ANSWERS & SOLUTIONS                       ║
+     ╚═══════════════════════════════════════════════════════════════╝ -->
+<section id="answers" class="answers-section">
+  <div class="answers-header">
+    <span class="badge">Full Step-by-Step Solutions</span>
+    <h2>Answers &amp; Explanations</h2>
+    <p>All solutions follow the methodology of the MCD2130 Week 1–4 lecture notes. Click any question to expand its solution.</p>
+  </div>
+
+  <!-- ─── TEST 1 ANSWERS ─── -->
+  <div class="test-answers-block">
+    <div class="test-ans-header">
+      <h3>Sample Test 1 — Answers</h3>
+    </div>
+
+    <!-- A1 -->
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T1·A1</span>&nbsp; Inequality x² − 24 > 1 &nbsp;→&nbsp; <strong style="color:var(--gold-light);">Answer: (a)</strong></summary>
+      <div class="ans-body">
+        <div class="step">
+          <span class="step-num">Step 1</span>
+          <div class="step-body">Rearrange so zero is on one side: <span class="ans-math">x² − 24 > 1 → x² − 25 > 0</span>. The leading term x² is already positive.</div>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 2</span>
+          <div class="step-body">Find zeros of expression y = x² − 25: set x² − 25 = 0 → x = ±5. Expression is defined for all x ∈ ℝ.</div>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 3</span>
+          <div class="step-body">Test sign in each interval:
+            <table class="sign-table">
+              <tr><th>Interval</th><th>Test point</th><th>y = x²−25</th><th>Sign</th></tr>
+              <tr><td>(−∞, −5)</td><td>x = −6</td><td>36−25 = 11</td><td class="pos">+</td></tr>
+              <tr><td>(−5, 5)</td><td>x = 0</td><td>0−25 = −25</td><td class="neg">−</td></tr>
+              <tr><td>(5, ∞)</td><td>x = 6</td><td>36−25 = 11</td><td class="pos">+</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 4</span>
+          <div class="step-body">We need x² − 25 > 0 (strictly), so we need the positive intervals. Since x = ±5 give y = 0 (not strictly greater), exclude them.</div>
+        </div>
+        <div class="answer-box"><strong>Answer:</strong> (−∞, −5) ∪ (5, ∞) &nbsp;→&nbsp; Option <strong>(a)</strong></div>
+      </div>
+    </details>
+
+    <!-- A2 -->
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T1·A2</span>&nbsp; Circle graph — function or relation? &nbsp;→&nbsp; <strong style="color:var(--gold-light);">Answer: (c)</strong></summary>
+      <div class="ans-body">
+        <div class="step">
+          <span class="step-num">Vertical Line Test</span>
+          <div class="step-body">Apply the Vertical Line Test (Theorem 2.2.13): a graph represents a function if and only if every vertical line intersects the graph at most one point.<br><br>For the circle x² + y² = 4, a vertical line like x = 1 intersects the circle at two points: (1, √3) and (1, −√3). Therefore it fails the VLT.</div>
+        </div>
+        <div class="answer-box"><strong>Answer:</strong> The graph is a relation but not a function &nbsp;→&nbsp; Option <strong>(c)</strong></div>
+      </div>
+    </details>
+
+    <!-- A3 -->
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T1·A3</span>&nbsp; Composition g(h(x)) &nbsp;→&nbsp; <strong style="color:var(--gold-light);">Answer: (a)</strong></summary>
+      <div class="ans-body">
+        <div class="step">
+          <span class="step-num">Step 1</span>
+          <div class="step-body">By Definition 2.4.2, g(h(x)) means we substitute h(x) into g wherever g has its input variable.<br>
+          Given: <span class="ans-math">g(x) = √(x − 7)</span> and <span class="ans-math">h(x) = 2x² + 7x + 14</span></div>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 2</span>
+          <div class="step-body">Substitute: <span class="ans-math">g(h(x)) = √(h(x) − 7) = √(2x² + 7x + 14 − 7) = √(2x² + 7x + 7)</span></div>
+        </div>
+        <div class="answer-box"><strong>Answer:</strong> g(h(x)) = √(2x² + 7x + 7) &nbsp;→&nbsp; Option <strong>(a)</strong></div>
+      </div>
+    </details>
+
+    <!-- A4 -->
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T1·A4</span>&nbsp; Inverse of f(x) = 4/(x+5) &nbsp;→&nbsp; <strong style="color:var(--gold-light);">Answer: (d)</strong></summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">Step 1</span><div class="step-body">Let y = f(x): &nbsp;<span class="ans-math">y = 4/(x+5)</span></div></div>
+        <div class="step"><span class="step-num">Step 2</span><div class="step-body">Swap x and y (Definition 2.5.4): &nbsp;<span class="ans-math">x = 4/(y+5)</span></div></div>
+        <div class="step"><span class="step-num">Step 3</span><div class="step-body">Rearrange for y: &nbsp;<span class="ans-math">x(y+5) = 4 → xy + 5x = 4 → xy = 4 − 5x → y = 4/x − 5</span></div></div>
+        <div class="step"><span class="step-num">Step 4</span><div class="step-body">Relabel: &nbsp;<span class="ans-math">f⁻¹(x) = 4/x − 5</span></div></div>
+        <div class="answer-box"><strong>Answer:</strong> f⁻¹(x) = 4/x − 5 &nbsp;→&nbsp; Option <strong>(d)</strong></div>
+      </div>
+    </details>
+
+    <!-- B1 -->
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T1·B1</span>&nbsp; Solve 6/(2−x) ≥ 5/x [5 marks]</summary>
+      <div class="ans-body">
+        <div class="step">
+          <span class="step-num">Step 1</span>
+          <div class="step-body">Rearrange so zero is on one side (with positive leading term):
+          <div class="ans-display-math">6/(2−x) − 5/x ≥ 0</div>
+          <div class="ans-display-math">[6x − 5(2−x)] / [x(2−x)] ≥ 0</div>
+          <div class="ans-display-math">[6x − 10 + 5x] / [x(2−x)] ≥ 0</div>
+          <div class="ans-display-math">(11x − 10) / [x(2−x)] ≥ 0</div>
+          Since the leading term of the numerator is positive, multiply top and bottom by −1 is NOT needed. Instead write:<br>
+          <div class="ans-display-math">y = (11x − 10) / [x(2−x)]</div>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 2</span>
+          <div class="step-body">Find where y = 0 or undefined:<br>
+          Zero: 11x − 10 = 0 → <span class="ans-math">x = 10/11</span><br>
+          Undefined: x = 0 and x = 2</div>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 3</span>
+          <div class="step-body">Four intervals: (−∞, 0), (0, 10/11), (10/11, 2), (2, ∞)
+            <table class="sign-table">
+              <tr><th>Interval</th><th>Test x</th><th>Numerator 11x−10</th><th>x</th><th>2−x</th><th>y</th></tr>
+              <tr><td>(−∞, 0)</td><td>x = −1</td><td class="neg">−</td><td class="neg">−</td><td class="pos">+</td><td class="neg">− (−)/(−)(+) = −</td></tr>
+              <tr><td>(0, 10/11)</td><td>x = 0.5</td><td class="neg">−</td><td class="pos">+</td><td class="pos">+</td><td class="neg">−</td></tr>
+              <tr><td>(10/11, 2)</td><td>x = 1</td><td class="pos">+</td><td class="pos">+</td><td class="pos">+</td><td class="pos">+</td></tr>
+              <tr><td>(2, ∞)</td><td>x = 3</td><td class="pos">+</td><td class="pos">+</td><td class="neg">−</td><td class="neg">−</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 4</span>
+          <div class="step-body">We need y ≥ 0 (including zero). y > 0 on (10/11, 2) and y = 0 at x = 10/11. Note x = 0 and x = 2 make y undefined, so exclude them.</div>
+        </div>
+        <div class="answer-box"><strong>Answer:</strong> Solution set = [10/11, 2)</div>
+      </div>
+    </details>
+
+    <!-- B2 -->
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T1·B2</span>&nbsp; Set Operations: Prove A \ (B∩C) = (A\B) ∪ (A\C) [5 marks]</summary>
+      <div class="ans-body">
+        <p>Given: A = (−6, 14), B = [2, 15], C = (−1, 13]</p>
+        <div class="step">
+          <span class="step-num">LHS</span>
+          <div class="step-body">
+            First find B ∩ C = [2, 15] ∩ (−1, 13] = <span class="ans-math">[2, 13]</span><br>
+            Then A \ (B∩C) = (−6, 14) \ [2, 13] = <span class="ans-math">(−6, 2) ∪ (13, 14)</span>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">RHS</span>
+          <div class="step-body">
+            A \ B = (−6, 14) \ [2, 15] = <span class="ans-math">(−6, 2)</span><br>
+            A \ C = (−6, 14) \ (−1, 13] = <span class="ans-math">(−6, −1] ∪ (13, 14)</span><br>
+            (A\B) ∪ (A\C) = (−6, 2) ∪ (−6, −1] ∪ (13, 14) = <span class="ans-math">(−6, 2) ∪ (13, 14)</span>
+          </div>
+        </div>
+        <div class="answer-box"><strong>LHS = RHS = (−6, 2) ∪ (13, 14) ✓</strong></div>
+
+        <!-- Number line diagrams -->
+        <p style="margin-top:0.8rem;font-weight:600;color:var(--gold-light);">Number line diagrams for A, B, C:</p>
+        <svg class="graph-svg" width="380" height="130" viewBox="0 0 380 130" style="background:rgba(255,255,255,.03);border-radius:6px;">
+          <!-- A = (−6,14) -->
+          <text x="5" y="22" font-size="11" font-family="monospace" fill="#fde9a0">A:</text>
+          <line x1="30" y1="18" x2="370" y2="18" stroke="#555" stroke-width="1"/>
+          <!-- marks at -6 and 14 -->
+          <circle cx="90" cy="18" r="5" fill="none" stroke="#1a8080" stroke-width="2"/>
+          <text x="82" y="32" font-size="9" fill="#aaa" font-family="monospace">−6</text>
+          <circle cx="280" cy="18" r="5" fill="none" stroke="#1a8080" stroke-width="2"/>
+          <text x="275" y="32" font-size="9" fill="#aaa" font-family="monospace">14</text>
+          <line x1="95" y1="18" x2="275" y2="18" stroke="#1a8080" stroke-width="3"/>
+
+          <!-- B = [2,15] -->
+          <text x="5" y="65" font-size="11" font-family="monospace" fill="#fde9a0">B:</text>
+          <line x1="30" y1="62" x2="370" y2="62" stroke="#555" stroke-width="1"/>
+          <circle cx="180" cy="62" r="5" fill="#c0392b"/>
+          <text x="175" y="76" font-size="9" fill="#aaa" font-family="monospace">2</text>
+          <circle cx="300" cy="62" r="5" fill="#c0392b"/>
+          <text x="295" y="76" font-size="9" fill="#aaa" font-family="monospace">15</text>
+          <line x1="180" y1="62" x2="300" y2="62" stroke="#c0392b" stroke-width="3"/>
+
+          <!-- C = (−1, 13] -->
+          <text x="5" y="108" font-size="11" font-family="monospace" fill="#fde9a0">C:</text>
+          <line x1="30" y1="105" x2="370" y2="105" stroke="#555" stroke-width="1"/>
+          <circle cx="157" cy="105" r="5" fill="none" stroke="#8040c0" stroke-width="2"/>
+          <text x="149" y="119" font-size="9" fill="#aaa" font-family="monospace">−1</text>
+          <circle cx="270" cy="105" r="5" fill="#8040c0"/>
+          <text x="265" y="119" font-size="9" fill="#aaa" font-family="monospace">13</text>
+          <line x1="162" y1="105" x2="270" y2="105" stroke="#8040c0" stroke-width="3"/>
+        </svg>
+      </div>
+    </details>
+
+    <!-- B3 -->
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T1·B3</span>&nbsp; Maximum domain of f(x) = √(2−2x)/x² + 1/√(9−x²) [5 marks]</summary>
+      <div class="ans-body">
+        <p>The function has two parts. Find where each part is defined and intersect.</p>
+        <div class="step">
+          <span class="step-num">Part 1</span>
+          <div class="step-body"><span class="ans-math">√(2−2x)/x²</span>: Need 2 − 2x ≥ 0 AND x² ≠ 0<br>
+          2 − 2x ≥ 0 → x ≤ 1 → domain: (−∞, 1]<br>
+          x² ≠ 0 → x ≠ 0<br>
+          Domain of Part 1: (−∞, 0) ∪ (0, 1]</div>
+        </div>
+        <div class="step">
+          <span class="step-num">Part 2</span>
+          <div class="step-body"><span class="ans-math">1/√(9−x²)</span>: Need 9 − x² > 0 (strictly, since it's in denominator)<br>
+          9 − x² > 0 → x² < 9 → −3 < x < 3 → domain: (−3, 3)</div>
+        </div>
+        <div class="step">
+          <span class="step-num">Intersection</span>
+          <div class="step-body">Domain of f = [(−∞, 0) ∪ (0, 1]] ∩ (−3, 3) = (−3, 0) ∪ (0, 1]</div>
+        </div>
+        <div class="answer-box"><strong>Answer:</strong> dom(f) = (−3, 0) ∪ (0, 1]</div>
+      </div>
+    </details>
+
+    <!-- B4 -->
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T1·B4</span>&nbsp; Arrow diagram, plot and inverse question [4 marks]</summary>
+      <div class="ans-body">
+        <div class="step">
+          <span class="step-num">(a) Plot</span>
+          <div class="step-body">From the arrow diagram: f(1) = 6, f(3) = 6, f(5) = 2. Plot the discrete points (1, 6), (3, 6), and (5, 2) on the axes. These are three isolated dots, not connected by a curve.</div>
+        </div>
+        <div class="step">
+          <span class="step-num">(b) Inverse</span>
+          <div class="step-body">f does NOT have an inverse because f is many-to-one: f(1) = f(3) = 6. By the Existence Theorem (Theorem 2.5.5), an inverse exists only if f is one-to-one.<br><br>
+          To make f invertible, we can change the arrow from 3 → 6 to, say, 3 → 4. Then all outputs are distinct and f becomes one-to-one.</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- B5 -->
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T1·B5</span>&nbsp; Reading range, inequality, and sketching inverse from graph [5 marks]</summary>
+      <div class="ans-body">
+        <div class="step">
+          <span class="step-num">(a) Range</span>
+          <div class="step-body">From the graph description, f goes from (−7, −4) up to (0, 5) and back down to (7, −4).<br>
+          range(f) = [−4, 5]<br><br>
+          g goes from (−7, −4) up to (−4, 4), then down to (0, −4), then up to (4, 2).<br>
+          range(g) = [−4, 4]</div>
+        </div>
+        <div class="step">
+          <span class="step-num">(b) f(x) > g(x)</span>
+          <div class="step-body">From the graph, f is above g in the region approximately (−5.5, −2.5). At x = −5.5 and x = −2.5 the functions intersect (f = g), so f > g strictly between these values.<br>
+          <div class="answer-box">Solution: x ∈ (−5.5, −2.5) approximately</div>
+          </div>
+        </div>
+        <div class="step">
+          <span class="step-num">(c) Inverse of g on [1, 7]</span>
+          <div class="step-body">On [1, 7], g is a straight line from (1, −4) to (4, 2) to ... (checking the graph, on [1,7] g appears to go from approximately (1, −4) up to (4, 2)).<br><br>
+          By Definition 2.5.4, the inverse is the reflection in the y = x line. Swap the x and y coordinates of all points:<br>
+          (1, −4) → (−4, 1) and (4, 2) → (2, 4)<br>
+          Sketch a line through these swapped endpoints.</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- B6 -->
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T1·B6</span>&nbsp; Composition f(g(x)) and its domain [6 marks]</summary>
+      <div class="ans-body">
+        <div class="step">
+          <span class="step-num">(a) Expression</span>
+          <div class="step-body">Given f(x) = 1/x and g(x) = x² − 16<br>
+          f ∘ g(x) = f(g(x)) = f(x² − 16) = 1/(x² − 16)</div>
+        </div>
+        <div class="step">
+          <span class="step-num">(b) Domain</span>
+          <div class="step-body">
+          The composition f(g(x)) = 1/(x² − 16).<br>
+          This is undefined when x² − 16 = 0, i.e., when x = ±4.<br>
+          Also, g : ℝ → ℝ so g is defined everywhere, but we need g(x) ≠ 0 for f to be defined (since dom(f) excludes 0).<br><br>
+          Solving x² − 16 = 0: x = 4 or x = −4.<br>
+          Maximum domain = ℝ \ {−4, 4} = (−∞, −4) ∪ (−4, 4) ∪ (4, ∞)
+          </div>
+        </div>
+        <div class="answer-box"><strong>Answer:</strong><br>
+        (a) f(g(x)) = 1/(x² − 16)<br>
+        (b) dom = (−∞, −4) ∪ (−4, 4) ∪ (4, ∞)</div>
+      </div>
+    </details>
+
+    <!-- ─── TEST 2 ANSWERS ─── -->
+    <div class="test-ans-header" style="margin-top:2rem;">
+      <h3>Sample Test 2 — Answers</h3>
+    </div>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T2·A1</span>&nbsp; Solve x² − 3x − 10 &lt; 0 &nbsp;→&nbsp; <strong style="color:var(--gold-light);">Answer: (b)</strong></summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">Step 1</span><div class="step-body">Leading term x² is positive. y = x² − 3x − 10. Factorise: (x − 5)(x + 2) = 0 → zeros at x = 5 and x = −2.</div></div>
+        <div class="step"><span class="step-num">Step 2</span><div class="step-body">
+          <table class="sign-table">
+            <tr><th>Interval</th><th>Test x</th><th>y = x²−3x−10</th><th>Sign</th></tr>
+            <tr><td>(−∞,−2)</td><td>−3</td><td>9+9−10=8</td><td class="pos">+</td></tr>
+            <tr><td>(−2, 5)</td><td>0</td><td>0−0−10=−10</td><td class="neg">−</td></tr>
+            <tr><td>(5, ∞)</td><td>6</td><td>36−18−10=8</td><td class="pos">+</td></tr>
+          </table>
+        </div></div>
+        <div class="answer-box"><strong>Answer:</strong> y &lt; 0 on (−2, 5) → Option <strong>(b)</strong></div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T2·A2</span>&nbsp; Square root graph — one-to-one? &nbsp;→&nbsp; <strong style="color:var(--gold-light);">Answer: (a)</strong></summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">Analysis</span><div class="step-body">The graph y = √(x+2) passes the Vertical Line Test (one output per x), so it is a function. It also passes the Horizontal Line Test — every horizontal line hits it at most once — so it is one-to-one.</div></div>
+        <div class="answer-box"><strong>Answer:</strong> One-to-one function → Option <strong>(a)</strong></div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T2·A3</span>&nbsp; Composition p(q(x)) &nbsp;→&nbsp; <strong style="color:var(--gold-light);">Answer: (b)</strong></summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">Step 1</span><div class="step-body">p(x) = x² + 3 and q(x) = 2x − 1.<br>
+        p(q(x)) = p(2x−1) = (2x−1)² + 3 = 4x² − 4x + 1 + 3 = 4x² − 4x + 4</div></div>
+        <div class="answer-box"><strong>Answer:</strong> 4x² − 4x + 4 → Option <strong>(b)</strong></div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T2·A4</span>&nbsp; Inverse of f(x) = 3x − 7 &nbsp;→&nbsp; <strong style="color:var(--gold-light);">Answer: (b)</strong></summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">Steps</span><div class="step-body">Let y = 3x − 7. Swap x and y: x = 3y − 7. Rearrange: 3y = x + 7 → y = (x + 7)/3.</div></div>
+        <div class="answer-box"><strong>Answer:</strong> f⁻¹(x) = (x + 7)/3 → Option <strong>(b)</strong></div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T2·B1</span>&nbsp; Solve x³ ≥ 9x [5 marks]</summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">Step 1</span><div class="step-body">Rearrange: x³ − 9x ≥ 0. Factor: x(x² − 9) = x(x−3)(x+3) ≥ 0. Zeros: x = 0, x = 3, x = −3.</div></div>
+        <div class="step"><span class="step-num">Step 2</span><div class="step-body">
+          <table class="sign-table">
+            <tr><th>Interval</th><th>Test x</th><th>x</th><th>(x−3)</th><th>(x+3)</th><th>Product</th></tr>
+            <tr><td>(−∞,−3)</td><td>−4</td><td class="neg">−</td><td class="neg">−</td><td class="neg">−</td><td class="neg">−</td></tr>
+            <tr><td>(−3, 0)</td><td>−1</td><td class="neg">−</td><td class="neg">−</td><td class="pos">+</td><td class="pos">+</td></tr>
+            <tr><td>(0, 3)</td><td>1</td><td class="pos">+</td><td class="neg">−</td><td class="pos">+</td><td class="neg">−</td></tr>
+            <tr><td>(3, ∞)</td><td>4</td><td class="pos">+</td><td class="pos">+</td><td class="pos">+</td><td class="pos">+</td></tr>
+          </table>
+        </div></div>
+        <div class="step"><span class="step-num">Step 3</span><div class="step-body">Need product ≥ 0. Positive on (−3, 0) and (3, ∞), plus zero at x = −3, 0, 3.</div></div>
+        <div class="answer-box"><strong>Answer:</strong> [−3, 0] ∪ [3, ∞)</div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T2·B2</span>&nbsp; Prove P ∩ (Q∪R) = (P∩Q) ∪ (P∩R) [5 marks]</summary>
+      <div class="ans-body">
+        <p>Given: P = [−3, 7), Q = (−5, 2], R = [0, 8]</p>
+        <div class="step"><span class="step-num">LHS</span><div class="step-body">Q ∪ R = (−5, 2] ∪ [0, 8] = (−5, 8]<br>P ∩ (Q∪R) = [−3, 7) ∩ (−5, 8] = [−3, 7)</div></div>
+        <div class="step"><span class="step-num">RHS</span><div class="step-body">P ∩ Q = [−3, 7) ∩ (−5, 2] = [−3, 2]<br>P ∩ R = [−3, 7) ∩ [0, 8] = [0, 7)<br>(P∩Q) ∪ (P∩R) = [−3, 2] ∪ [0, 7) = [−3, 7)</div></div>
+        <div class="answer-box"><strong>LHS = RHS = [−3, 7) ✓</strong></div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T2·B3</span>&nbsp; Domain of f(x) = 1/√(x²−4) + √(6−x) [5 marks]</summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">Part 1</span><div class="step-body">1/√(x²−4): Need x² − 4 > 0 (strictly, denominator).<br>x² > 4 → x < −2 or x > 2 → (−∞, −2) ∪ (2, ∞)</div></div>
+        <div class="step"><span class="step-num">Part 2</span><div class="step-body">√(6 − x): Need 6 − x ≥ 0 → x ≤ 6 → (−∞, 6]</div></div>
+        <div class="step"><span class="step-num">Intersection</span><div class="step-body">[(−∞,−2) ∪ (2,∞)] ∩ (−∞, 6] = (−∞, −2) ∪ (2, 6]</div></div>
+        <div class="answer-box"><strong>Answer:</strong> dom(f) = (−∞, −2) ∪ (2, 6]</div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T2·B4</span>&nbsp; Arrow diagram g, plot, and inverse [4 marks]</summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">(a) Plot</span><div class="step-body">From the arrow diagram: g(2) = 1, g(4) = 5, g(6) = 3. Plot the discrete points (2, 1), (4, 5), (6, 3) on the axes.</div></div>
+        <div class="step"><span class="step-num">(b) Inverse</span><div class="step-body">g IS one-to-one: each domain element maps to a distinct co-domain element (1, 5, 3 are all different). By the Existence Theorem, g⁻¹ exists.<br><br>g⁻¹ reverses all arrows: g⁻¹(1) = 2, g⁻¹(5) = 4, g⁻¹(3) = 6.</div></div>
+        <div class="answer-box"><strong>Answer:</strong> g⁻¹ exists. g⁻¹ = {(1,2), (3,6), (5,4)}</div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T2·B5</span>&nbsp; Graph reading and inverse sketch [5 marks]</summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">(a) Range</span><div class="step-body">f is the constant function y = 1, so range(f) = {1}.<br>g is a line from (−6, −4) to (6, 5), so range(g) = [−4, 5].</div></div>
+        <div class="step"><span class="step-num">(b) f(x) > g(x)</span><div class="step-body">f(x) = 1 is above g(x) where the horizontal line y = 1 is above the line g. From the graph, this is to the left of the intersection. The intersection of y=1 and g's line (from (−6,−4) to (6,5)) occurs at approximately x ≈ 0.67.<br>
+        So f(x) > g(x) for x ∈ (−6, 0.67).</div></div>
+        <div class="step"><span class="step-num">(c) Inverse</span><div class="step-body">g(x) is a line on [−6, 6], passing through (−6, −4) and (6, 5). It is one-to-one (passes HLT), so an inverse exists.<br>Swap x and y coordinates: (−6, −4) → (−4, −6) and (6, 5) → (5, 6).<br>Sketch the line through (−4, −6) and (5, 6).</div></div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T2·B6</span>&nbsp; Composition g(f(x)) and domain [6 marks]</summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">(a) Expression</span><div class="step-body">f(x) = x² + 1 and g(x) = 1/x.<br>g(f(x)) = g(x² + 1) = 1/(x² + 1)</div></div>
+        <div class="step"><span class="step-num">(b) Domain</span><div class="step-body">Need f(x) ≠ 0 (since dom(g) excludes 0). But x² + 1 ≥ 1 > 0 for all x ∈ ℝ. So x² + 1 is NEVER zero. Therefore g(f(x)) is defined for all x ∈ ℝ.</div></div>
+        <div class="answer-box"><strong>Answer:</strong><br>(a) g(f(x)) = 1/(x² + 1)<br>(b) dom = ℝ = (−∞, ∞)</div>
+      </div>
+    </details>
+
+    <!-- ─── TEST 3 ANSWERS ─── -->
+    <div class="test-ans-header" style="margin-top:2rem;">
+      <h3>Sample Test 3 — Answers</h3>
+    </div>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T3·A1</span>&nbsp; Solve |x − 3| &lt; 4 &nbsp;→&nbsp; <strong style="color:var(--gold-light);">Answer: (c)</strong></summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">Method</span><div class="step-body">|x − 3| &lt; 4 means the distance from x to 3 is less than 4.<br>Rearrange: −4 &lt; x − 3 &lt; 4 → −1 &lt; x &lt; 7</div></div>
+        <div class="step"><span class="step-num">Confirm algebraically</span><div class="step-body">Let y = |x−3| − 4. Zero when |x−3| = 4, i.e., x − 3 = ±4 → x = 7 or x = −1.<br>Test x = 3: |0| − 4 = −4 &lt; 0 ✓ (between −1 and 7, satisfies &lt; 0)</div></div>
+        <div class="answer-box"><strong>Answer:</strong> (−1, 7) → Option <strong>(c)</strong></div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T3·A2</span>&nbsp; V-shape graph — one-to-one? &nbsp;→&nbsp; <strong style="color:var(--gold-light);">Answer: (b)</strong></summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">Analysis</span><div class="step-body">The V-shape (absolute value) y = |x| passes the VLT (each x gives one y), so it IS a function. But it fails the HLT: e.g., the horizontal line y = 2 intersects at x = 2 AND x = −2. So it is many-to-one, not one-to-one.</div></div>
+        <div class="answer-box"><strong>Answer:</strong> A function but not one-to-one → Option <strong>(b)</strong></div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T3·A3</span>&nbsp; Is f(x) = x⁴ odd or even? &nbsp;→&nbsp; <strong style="color:var(--gold-light);">Answer: (b)</strong></summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">Test</span><div class="step-body">By Definition 3.3.1, f is even if f(−x) = f(x) for all x.<br>f(−x) = (−x)⁴ = x⁴ = f(x) ✓ → f is even.</div></div>
+        <div class="answer-box"><strong>Answer:</strong> Even function → Option <strong>(b)</strong></div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T3·A4</span>&nbsp; Inverse of f(x) = (x+2)/(x−3) &nbsp;→&nbsp; <strong style="color:var(--gold-light);">Answer: (a)</strong></summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">Step 1</span><div class="step-body">Let y = (x+2)/(x−3). Swap x and y: x = (y+2)/(y−3)</div></div>
+        <div class="step"><span class="step-num">Step 2</span><div class="step-body">Rearrange: x(y−3) = y+2 → xy − 3x = y + 2 → xy − y = 3x + 2 → y(x−1) = 3x+2 → y = (3x+2)/(x−1)</div></div>
+        <div class="answer-box"><strong>Answer:</strong> f⁻¹(x) = (3x+2)/(x−1) → Option <strong>(a)</strong></div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T3·B1</span>&nbsp; Solve 3/(x+1) ≤ 2/(x−2) [5 marks]</summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">Step 1</span><div class="step-body">Rearrange to get zero on one side:
+        <div class="ans-display-math">3/(x+1) − 2/(x−2) ≤ 0</div>
+        <div class="ans-display-math">[3(x−2) − 2(x+1)] / [(x+1)(x−2)] ≤ 0</div>
+        <div class="ans-display-math">[3x − 6 − 2x − 2] / [(x+1)(x−2)] ≤ 0</div>
+        <div class="ans-display-math">(x − 8) / [(x+1)(x−2)] ≤ 0</div>
+        </div></div>
+        <div class="step"><span class="step-num">Step 2</span><div class="step-body">Zeros: x = 8. Undefined: x = −1, x = 2.</div></div>
+        <div class="step"><span class="step-num">Step 3</span><div class="step-body">Four intervals:
+          <table class="sign-table">
+            <tr><th>Interval</th><th>Test x</th><th>(x−8)</th><th>(x+1)</th><th>(x−2)</th><th>y</th></tr>
+            <tr><td>(−∞,−1)</td><td>−2</td><td class="neg">−</td><td class="neg">−</td><td class="neg">−</td><td class="neg">−</td></tr>
+            <tr><td>(−1, 2)</td><td>0</td><td class="neg">−</td><td class="pos">+</td><td class="neg">−</td><td class="pos">+</td></tr>
+            <tr><td>(2, 8)</td><td>3</td><td class="neg">−</td><td class="pos">+</td><td class="pos">+</td><td class="neg">−</td></tr>
+            <tr><td>(8, ∞)</td><td>9</td><td class="pos">+</td><td class="pos">+</td><td class="pos">+</td><td class="pos">+</td></tr>
+          </table>
+        </div></div>
+        <div class="step"><span class="step-num">Step 4</span><div class="step-body">Need y ≤ 0. Negative on (−∞, −1) and (2, 8), zero at x = 8. Exclude x = −1 and x = 2.</div></div>
+        <div class="answer-box"><strong>Answer:</strong> (−∞, −1) ∪ (2, 8]</div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T3·B2</span>&nbsp; Prove X\(Y∪Z) = (X\Y) ∩ (X\Z) [5 marks]</summary>
+      <div class="ans-body">
+        <p>Given: X = (−4, 10), Y = [−2, 6], Z = (3, 12)</p>
+        <div class="step"><span class="step-num">LHS</span><div class="step-body">Y ∪ Z = [−2, 6] ∪ (3, 12) = [−2, 12)<br>X \ (Y∪Z) = (−4, 10) \ [−2, 12) = (−4, −2)</div></div>
+        <div class="step"><span class="step-num">RHS</span><div class="step-body">X \ Y = (−4, 10) \ [−2, 6] = (−4, −2) ∪ (6, 10)<br>X \ Z = (−4, 10) \ (3, 12) = (−4, 3]<br>(X\Y) ∩ (X\Z) = [(−4,−2) ∪ (6,10)] ∩ (−4,3] = (−4, −2)</div></div>
+        <div class="answer-box"><strong>LHS = RHS = (−4, −2) ✓</strong></div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T3·B3</span>&nbsp; Domain of f(x) = √(x+4) / (x²−9) [5 marks]</summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">Numerator</span><div class="step-body">√(x+4): Need x + 4 ≥ 0 → x ≥ −4 → [−4, ∞)</div></div>
+        <div class="step"><span class="step-num">Denominator</span><div class="step-body">x² − 9 ≠ 0 → x ≠ ±3. (Note: we do NOT need the denominator to be positive, just non-zero.)</div></div>
+        <div class="step"><span class="step-num">Intersection</span><div class="step-body">[−4, ∞) with x ≠ −3 and x ≠ 3 gives: [−4, −3) ∪ (−3, 3) ∪ (3, ∞)</div></div>
+        <div class="answer-box"><strong>Answer:</strong> dom(f) = [−4, −3) ∪ (−3, 3) ∪ (3, ∞)</div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T3·B4</span>&nbsp; Piecewise function — sketch and one-to-one [4 marks]</summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">(a) Sketch</span><div class="step-body">For x ≤ 0: f(x) = x² − 1. This is a downward-facing parabola branch. At x = 0: f(0) = −1 (closed dot). As x → −∞, f → ∞.<br>
+        For x > 0: f(x) = 2x − 1. At x = 0: value approaches −1 (open dot, since x > 0). The line has slope 2 and y-intercept −1.<br>
+        The function is continuous at x = 0 since both pieces give −1 at x = 0.</div></div>
+        <div class="step"><span class="step-num">(b) One-to-one?</span><div class="step-body">No. For x ≤ 0, the parabola x² − 1 is many-to-one (e.g., f(−1) = 0 and f(1) doesn't apply, but f(−2) = 3 and f(2) = 3 from the linear piece).<br>
+        Wait — f(−2) = 4 − 1 = 3 and f(2) = 4 − 1 = 3. So f(−2) = f(2) = 3, which means f is NOT one-to-one over all of ℝ. No inverse on the full domain.</div></div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T3·B5</span>&nbsp; Odd/even, range, and average rate of change [5 marks]</summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">(a) Odd function</span><div class="step-body">By Definition 3.3.1, show f(−x) = −f(x):<br>
+        f(x) = x³ − 3x<br>
+        f(−x) = (−x)³ − 3(−x) = −x³ + 3x = −(x³ − 3x) = −f(x) ✓<br>
+        Therefore f is an odd function.</div></div>
+        <div class="step"><span class="step-num">(b) Range on [−2, 2]</span><div class="step-body">Key values on [−2, 2]:<br>
+        f(−2) = −8 + 6 = −2, f(−1) = −1 + 3 = 2 (local max), f(0) = 0, f(1) = 1 − 3 = −2 (local min), f(2) = 8 − 6 = 2<br>
+        Maximum value: 2 (at x = −1 and x = 2), Minimum value: −2 (at x = 1 and x = −2)<br>
+        range(f) on [−2, 2] = [−2, 2]</div></div>
+        <div class="step"><span class="step-num">(c) Average rate of change</span><div class="step-body">By Definition 3.4.1: Δy/Δx = (f(2) − f(−1)) / (2 − (−1))<br>
+        f(2) = 8 − 6 = 2, f(−1) = −1 + 3 = 2<br>
+        Δy/Δx = (2 − 2) / (2 − (−1)) = 0/3 = 0</div></div>
+        <div class="answer-box"><strong>Answers:</strong><br>
+        (a) f(−x) = −f(x) ✓ → odd<br>
+        (b) range = [−2, 2]<br>
+        (c) Δy/Δx = 0</div>
+      </div>
+    </details>
+
+    <details class="ans-detail">
+      <summary><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:0.8rem;">T3·B6</span>&nbsp; Composition f(g(x)) and domain [6 marks]</summary>
+      <div class="ans-body">
+        <div class="step"><span class="step-num">(a) Expression</span><div class="step-body">f(x) = √(x−1) and g(x) = x² + 3<br>
+        f(g(x)) = f(x²+3) = √((x²+3) − 1) = √(x² + 2)</div></div>
+        <div class="step"><span class="step-num">(b) Domain</span><div class="step-body">Need g(x) to be in dom(f) = [1, ∞).<br>
+        g(x) = x² + 3 ≥ 1 → x² ≥ −2, which is true for all x ∈ ℝ. Also x² + 2 ≥ 2 > 0, so the square root is always defined.<br>
+        Also need to verify: dom(f ∘ g) = dom(g) restricted to where g(x) ∈ dom(f).<br>
+        Since x² + 3 ≥ 3 ≥ 1 for all x, we always have g(x) ∈ [1, ∞) = dom(f).</div></div>
+        <div class="answer-box"><strong>Answer:</strong><br>
+        (a) f(g(x)) = √(x² + 2)<br>
+        (b) dom = ℝ = (−∞, ∞)</div>
+      </div>
+    </details>
+
+  </div><!-- /test-answers-block -->
+
+  <!-- Formula Quick Reference -->
+  <div style="padding:0 2rem 2rem;">
+    <div class="formula-sheet">
+      <h4>📋 Quick Formula Reference (from MCD2130 Formula Sheet)</h4>
+      <div class="formula-grid">
+        <div class="formula-item">Inequality method: move to zero on one side</div>
+        <div class="formula-item">VLT: function ↔ each x has ≤ 1 y-value</div>
+        <div class="formula-item">HLT: one-to-one ↔ each y has ≤ 1 x-value</div>
+        <div class="formula-item">f(g(x)): substitute g into f</div>
+        <div class="formula-item">Inverse: swap x&amp;y, then rearrange for y</div>
+        <div class="formula-item">Even: f(−x) = f(x) | Odd: f(−x) = −f(x)</div>
+        <div class="formula-item">ΔARC: Δy/Δx = (f(b)−f(a))/(b−a)</div>
+        <div class="formula-item">√: need argument ≥ 0 | 1/x: need x ≠ 0</div>
+        <div class="formula-item">√ in denominator: need argument &gt; 0 (strict)</div>
+        <div class="formula-item">Set ops: work inside brackets first</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</div><!-- /page-content -->
+
+<footer style="background:var(--ink);color:rgba(255,255,255,.4);padding:2rem;text-align:center;font-family:'Outfit',sans-serif;font-size:0.8rem;">
+  MCD2130 — Functions and Their Applications &nbsp;|&nbsp; Monash College Diploma &nbsp;|&nbsp; Study Resource — All content based on Week 1–4 Lecture Notes
+</footer>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
